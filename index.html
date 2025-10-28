@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>戦後日本の政治史（1950年代～70年代初期）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;700&display=swap');
+        body {
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+            background-color: #f7f7f7;
+        }
+        .section-title {
+            /* 左右のパディングをセクションのp-6と合わせる */
+            margin-left: -1.5rem; 
+            margin-right: -1.5rem;
+            padding-left: 1.5rem; 
+            border-left: 6px solid #b91c1c; /* 赤のアクセント */
+        }
+        strong {
+            font-weight: 700;
+            color: #b91c1c; /* 強調色は濃い赤 */
+        }
+        /* カスタムスクロールバー（モダンなブラウザ向け） */
+        body::-webkit-scrollbar {
+            width: 8px;
+        }
+        body::-webkit-scrollbar-thumb {
+            background-color: #9ca3af;
+            border-radius: 4px;
+        }
+        .card {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+        }
+        /* 年表用のカスタムスタイル */
+        .timeline-year {
+            background-color: #fee2e2; /* red-100 */
+            color: #991b1b; /* red-800 */
+            padding: 4px 12px;
+            border-radius: 9999px; /* full rounded */
+            font-weight: 700;
+            width: 80px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        .timeline-content {
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            bottom: -0.5rem;
+            width: 2px;
+            background-color: #fca5a5; /* red-300 */
+        }
+        .timeline-content p {
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+        .timeline-item:last-child .timeline-content::before {
+             bottom: 0.5rem; /* 最後の線は短く */
+        }
+        /* 内閣名ラベルのスタイル */
+        .cabinet-label {
+            display: inline-block;
+            background-color: #bfdbfe; /* blue-200 */
+            color: #1e40af; /* blue-800 */
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-right: 8px;
+            font-size: 0.875rem; /* sm */
+        }
+        /* 元の文章表示エリアのスタイル */
+        .original-text-display {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #fffbeb; /* yellow-50 */
+            border-radius: 8px;
+            border: 1px dashed #fcd34d; /* yellow-300 */
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        .original-text-display.active {
+            display: block;
+        }
+        .original-text-display strong.highlight {
+            background-color: #fde68a; /* yellow-200 */
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+        .clickable-term {
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        /* クリック可能な用語を本文中で視覚的に区別する */
+        .section-content strong.clickable-term {
+             color: #1d4ed8; /* blue-700 */
+             border-bottom: 2px dashed #93c5fd; /* blue-300 */
+        }
+        .clickable-term:hover {
+            background-color: #fef3c7; /* yellow-100 for hover */
+        }
+        
+        /* --- 首相別ハイライト（スライド）用の新しいスタイル --- */
+        .slide-card {
+            border-top: 5px solid;
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%; /* グリッド内で高さを揃える */
+        }
+        .slide-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+        }
+        .prime-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937; /* gray-800 */
+        }
+        .domestic-label {
+            background-color: #d1fae5; /* green-100 */
+            color: #065f46; /* green-800 */
+        }
+        .foreign-label {
+            background-color: #fce7f3; /* pink-100 */
+            color: #9d174d; /* pink-800 */
+        }
+        .tag-pill {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header class="bg-gray-900 shadow-lg text-white p-4">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-3xl font-bold tracking-wider">戦後日本の政治史</h1>
+            <p class="text-sm text-gray-400 mt-1">1950年代から1970年代初期の主要な出来事</p>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-4 md:p-8">
+        
+        <!-- 吉田茂内閣と破壊活動防止法 -->
+        <section class="mb-10 p-6 bg-white rounded-xl card border border-red-300">
+            <h2 class="text-2xl font-semibold section-title mb-4 text-gray-900 bg-red-100 py-2">1. 吉田茂内閣と破壊活動防止法</h2>
+            <div class="pt-2 section-content">
+                <p class="text-base leading-relaxed">
+                    独立後、<strong class="clickable-term" onclick="jumpToTerm('habou')">吉田茂内閣</strong>（①）は血のメーデー（皇居前広場）事件をきっかけとして1952年、<strong class="clickable-term" onclick="jumpToTerm('habou')">破壊活動防止法</strong>（②）を制定しました。
+                    また、1954年には<strong class="clickable-term" onclick="jumpToTerm('msa')">MSA協定</strong>（③）を締結し、アメリカの援助のもとで<strong class="clickable-term" onclick="jumpToTerm('msa')">自衛隊</strong>（④）を発足させました。
+                </p>
+                <p class="mt-4 text-sm bg-red-100 p-3 rounded-lg border-l-4 border-red-500">
+                    この動きに反発する革新勢力は、石川県の<strong>内灘事件</strong>（⑤）や東京の砂川事件など米軍基地反対闘争を組織しました。さらに、1954年の<strong class="clickable-term" onclick="jumpToTerm('daigo')">第五福竜丸事件</strong>（⑥）で被爆事件を契機に、翌年、原水爆禁止世界大会を広島で開催するなど、平和運動が高まりました。
+                </p>
+            </div>
+        </section>
+        
+        <!-- 年表セクション -->
+        <section class="mb-10 p-6 bg-white rounded-xl card border border-red-300">
+            <h2 class="text-2xl font-semibold section-title mb-6 text-gray-900 bg-red-100 py-2">年表：主要な出来事 (1952-1972)</h2>
+            <div class="space-y-4 pt-2">
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">1952</div>
+                    <div class="timeline-content">
+                        <p>血のメーデー事件発生、<strong>破壊活動防止法</strong>制定。（吉田内閣）</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">1954</div>
+                    <div class="timeline-content">
+                        <p><strong>MSA協定</strong>締結、<strong>自衛隊</strong>発足。（吉田内閣）<strong>第五福竜丸事件</strong>発生。鳩山一郎が<strong>日本民主党</strong>を結成。</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">1955</div>
+                    <div class="timeline-content">
+                        <p>原水爆禁止世界大会開催。自由党と日本民主党が合同し<strong>自由民主党</strong>を結成し、<strong class="clickable-term" onclick="jumpToTerm('gojuugo')" style="border-bottom: 2px dashed #93c5fd; color: #1d4ed8;">55年体制</strong>が確立。（鳩山内閣）</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">1956</div>
+                    <div class="timeline-content">
+                        <p><strong class="clickable-term" onclick="jumpToTerm('nisso')" style="border-bottom: 2px dashed #93c5fd; color: #1d4ed8;">日ソ共同宣言</strong>調印（国交正常化）。同年、<strong>国際連合</strong>に加盟。（鳩山内閣）</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">1960</div>
+                    <div class="timeline-content">
+                        <p><strong class="clickable-term" onclick="jumpToTerm('shinampo')" style="border-bottom: 2px dashed #93c5fd; color: #1d4ed8;">日米相互協力及び安全保障条約</strong>（新安保条約）調印。これに対する<strong class="clickable-term" onclick="jumpToTerm('ampo')" style="border-bottom: 2px dashed #93c5fd; color: #1d4ed8;">安保闘争</strong>が激化。（岸内閣）</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">1965</div>
+                    <div class="timeline-content">
+                        <p><strong class="clickable-term" onclick="jumpToTerm('nikkan')" style="border-bottom: 2px dashed #93c5fd; color: #1d4ed8;">日韓基本条約</strong>締結。（佐藤内閣）</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">1968</div>
+                    <div class="timeline-content">
+                        <p><strong>小笠原諸島</strong>返還を実現。（佐藤内閣）</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">1972</div>
+                    <div class="timeline-content">
+                        <p><strong class="clickable-term" onclick="jumpToTerm('okinawa')" style="border-bottom: 2px dashed #93c5fd; color: #1d4ed8;">沖縄返還協定</strong>により<strong>沖縄返還</strong>が実現。（佐藤内閣）</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 55年体制の成立 -->
+        <section class="mb-10 p-6 bg-white rounded-xl card border border-red-300">
+            <h2 class="text-2xl font-semibold section-title mb-4 text-gray-900 bg-red-100 py-2">2. 55年体制の成立</h2>
+            <div class="pt-2 section-content">
+                <p class="text-base leading-relaxed">
+                    1954年、<strong class="clickable-term" onclick="jumpToTerm('gojuugo')">鳩山一郎</strong>（⑦）は自由党を離党して<strong>日本民主党</strong>（⑧）を結成しました。その結果、吉田茂は退陣し、同年末、憲法改正・再軍備をめざす<strong class="clickable-term" onclick="jumpToTerm('gojuugo')">鳩山一郎内閣</strong>（⑨）が成立しました。
+                </p>
+                <p class="mt-4 text-base leading-relaxed">
+                    1955年の総選挙で、分裂していた日本社会党は改憲阻止に必要な3分の1の議席を確保し再統一しました。それに対し、<strong class="clickable-term" onclick="jumpToTerm('gojuugo')">日本民主党</strong>（⑩）と自由党も合同して<strong class="clickable-term" onclick="jumpToTerm('gojuugo')">自由民主党</strong>（⑪）を結成しました。
+                    このため、保守対革新の対立のもとで保守一党の優位体制が確立されることになり、これを<strong class="clickable-term" onclick="jumpToTerm('gojuugo')">55年体制</strong>（⑫）といいます。
+                </p>
+            </div>
+        </section>
+
+        <!-- 鳩山内閣から岸内閣へ -->
+        <section class="mb-10 p-6 bg-white rounded-xl card border border-red-300">
+            <h2 class="text-2xl font-semibold section-title mb-4 text-gray-900 bg-red-100 py-2">3. 鳩山内閣・岸内閣と安保改定</h2>
+            <div class="pt-2 section-content">
+                <h3 class="text-xl font-semibold mt-6 mb-2">鳩山一郎内閣の外交</h3>
+                <p class="text-base leading-relaxed">
+                    <strong class="clickable-term" onclick="jumpToTerm('nisso')">鳩山一郎内閣</strong>（⑬）は、冷戦の緊張が緩和する国際情勢の中で、1956年、<strong class="clickable-term" onclick="jumpToTerm('nisso')">日ソ共同宣言</strong>（⑭）を調印して国交正常化を実現し、ソ連の支持を得て同年、日本が<strong class="clickable-term" onclick="jumpToTerm('nisso')">国際連合</strong>（⑮）に加盟が実現しました。それを継いだ<strong>石橋湛山内閣</strong>（⑯）は短命に終わりました。
+                </p>
+                
+                <h3 class="text-xl font-semibold mt-6 mb-2">岸信介内閣と安保闘争</h3>
+                <p class="text-base leading-relaxed">
+                    <strong class="clickable-term" onclick="jumpToTerm('shinampo')">岸信介内閣</strong>（⑰）は「<strong>日米新時代</strong>（⑱）を唱え、安保条約改定をめざしました。そして1960年、<strong class="clickable-term" onclick="jumpToTerm('shinampo')">日米相互協力及び安全保障条約（新安保条約）</strong>（⑲）が調印され、アメリカ軍の日本防衛義務が明記されるとともに、期限は10年と定められました。
+                    しかし、国内では全学連などが反対して<strong class="clickable-term" onclick="jumpToTerm('ampo')">安保闘争</strong>（⑳）と呼ばれる激しい抗議運動が起こりました。
+                </p>
+            </div>
+        </section>
+
+        <!-- 池田内閣から佐藤内閣へ -->
+        <section class="mb-10 p-6 bg-white rounded-xl card border border-red-300">
+            <h2 class="text-2xl font-semibold section-title mb-4 text-gray-900 bg-red-100 py-2">4. 佐藤内閣と沖縄返還</h2>
+            <div class="pt-2 section-content">
+                <h3 class="text-xl font-semibold mt-6 mb-2">池田勇人内閣</h3>
+                <p class="text-base leading-relaxed">
+                    <strong>池田勇人内閣</strong>（㉑）は「寛容と忍耐」を唱えて革新勢力との対立を避け、経済成長に注力しました。
+                </p>
+
+                <h3 class="text-xl font-semibold mt-6 mb-2">佐藤栄作内閣の功績</h3>
+                <p class="text-base leading-relaxed">
+                    <strong class="clickable-term" onclick="jumpToTerm('nikkan')">佐藤栄作内閣</strong>（㉒）はアメリカの介入でベトナム戦争が激化する中、1965年、<strong class="clickable-term" onclick="jumpToTerm('nikkan')">日韓基本条約</strong>（㉓）を締結し、韓国との国交を正常化しました。
+                    また、「持たず、つくらず、持ち込ませず」の<strong class="clickable-term" onclick="jumpToTerm('hikaku')">非核三原則</strong>（㉔）を掲げ、1968年には<strong>小笠原諸島</strong>（㉕）の返還を実現しました。
+                    翌年にはアメリカの<strong class="clickable-term" onclick="jumpToTerm('okinawa')">ニクソン大統領</strong>（㉖）との会談で、核抜き・本土並みの沖縄返還に合意し、そして1972年、沖縄は<strong class="clickable-term" onclick="jumpToTerm('okinawa')">沖縄返還協定</strong>（㉗）によって返還されました。
+                </p>
+                <p class="mt-4 text-base leading-relaxed">
+                    1960~70年代にかけては社会党から民主社会党が分裂し、公明党が結成され、日本共産党が議席を増やすなど、政党の多党化が進みました。
+                </p>
+            </div>
+        </section>
+
+        <!-- 首相別ハイライト（スライドまとめ） -->
+        <section class="mb-10 p-6 bg-white rounded-xl card border border-red-300">
+            <h2 class="text-2xl font-semibold section-title mb-6 text-gray-900 bg-red-100 py-2">5. 首相別ハイライト（55年体制期と重要外交）</h2>
+            <div class="pt-2">
+                <p class="text-base leading-relaxed mb-6 text-gray-700">
+                    55年体制の確立前後から沖縄返還までの首相と、彼らが行った主要な国内・外交政策をまとめました。
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <!-- 吉田茂内閣 -->
+                    <div class="slide-card p-4 bg-white rounded-lg border-gray-500 shadow-md">
+                        <p class="prime-name text-gray-700">吉田 茂</p>
+                        <p class="text-sm text-gray-500 mb-3">(1948-1954)</p>
+                        <div class="mt-2">
+                            <span class="tag-pill domestic-label">国内</span>
+                            <p class="text-sm ml-1 mb-2">破壊活動防止法(1952)、自衛隊発足(1954)</p>
+                            <span class="tag-pill foreign-label">外交</span>
+                            <p class="text-sm ml-1">MSA協定締結(1954)</p>
+                        </div>
+                    </div>
+
+                    <!-- 鳩山一郎内閣 -->
+                    <div class="slide-card p-4 bg-white rounded-lg border-red-600 shadow-md">
+                        <p class="prime-name">鳩山 一郎</p>
+                        <p class="text-sm text-gray-500 mb-3">(1954-1956)</p>
+                        <div class="mt-2">
+                            <span class="tag-pill domestic-label">国内</span>
+                            <p class="text-sm ml-1 mb-2">55年体制の確立（自民党結成）</p>
+                            <span class="tag-pill foreign-label">外交</span>
+                            <p class="text-sm ml-1">日ソ共同宣言(1956)、国際連合加盟(1956)</p>
+                        </div>
+                    </div>
+
+                    <!-- 岸信介内閣 -->
+                    <div class="slide-card p-4 bg-white rounded-lg border-yellow-600 shadow-md">
+                        <p class="prime-name">岸 信介</p>
+                        <p class="text-sm text-gray-500 mb-3">(1957-1960)</p>
+                        <div class="mt-2">
+                            <span class="tag-pill domestic-label">国内</span>
+                            <p class="text-sm ml-1 mb-2">安保闘争激化</p>
+                            <span class="tag-pill foreign-label">外交</span>
+                            <p class="text-sm ml-1">新安保条約調印(1960)</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 池田勇人内閣 -->
+                    <div class="slide-card p-4 bg-white rounded-lg border-blue-600 shadow-md">
+                        <p class="prime-name">池田 勇人</p>
+                        <p class="text-sm text-gray-500 mb-3">(1960-1964)</p>
+                        <div class="mt-2">
+                            <span class="tag-pill domestic-label">国内</span>
+                            <p class="text-sm ml-1 mb-2">「寛容と忍耐」、経済成長に注力</p>
+                            <span class="tag-pill foreign-label">外交</span>
+                            <p class="text-sm ml-1">特になし（経済重視）</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 佐藤栄作内閣 -->
+                    <div class="slide-card p-4 bg-white rounded-lg border-green-600 shadow-md">
+                        <p class="prime-name">佐藤 栄作</p>
+                        <p class="text-sm text-gray-500 mb-3">(1964-1972)</p>
+                        <div class="mt-2">
+                            <span class="tag-pill domestic-label">国内</span>
+                            <p class="text-sm ml-1 mb-2">非核三原則提唱</p>
+                            <span class="tag-pill foreign-label">外交</span>
+                            <p class="text-sm ml-1">日韓基本条約(1965)、沖縄返還(1972)など</p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- まとめ：戦後政治のコアチェンジ (背景色を白に変更) -->
+        <section class="mb-10 p-6 bg-white rounded-xl card border border-red-300">
+            <h2 class="text-2xl font-semibold section-title pl-3 mb-4 text-gray-900 bg-red-100 py-2">6. まとめ：戦後政治のコアチェンジ</h2>
+            <div class="pt-2 space-y-3 text-base leading-relaxed">
+                <p>
+                    この時期（1950年代〜70年代初期）の日本政治は、**「保守・再軍備化」**と**「経済成長」**を二大テーマとして展開しました。
+                </p>
+                <ul class="list-disc ml-6 space-y-2">
+                    <li>
+                        <strong>体制の確立と防衛力強化：</strong> 
+                        <span class="text-gray-700">吉田内閣で<strong class="clickable-term" onclick="jumpToTerm('msa')" style="color: #1d4ed8;">自衛隊</strong>が発足し、1955年の<strong class="clickable-term" onclick="jumpToTerm('gojuugo')" style="color: #1d4ed8;">自民党結成</strong>（55年体制）により、保守優位の政治構造が固定化しました。</span>
+                    </li>
+                    <li>
+                        <strong>安保問題の激化：</strong>
+                        <span class="text-gray-700">1960年の<strong class="clickable-term" onclick="jumpToTerm('shinampo')" style="color: #1d4ed8;">新安保条約</strong>改定は<strong class="clickable-term" onclick="jumpToTerm('ampo')" style="color: #1d4ed8;">安保闘争</strong>という戦後最大級の国民的対立を引き起こし、日本の外交・安全保障の基盤となりました。</span>
+                    </li>
+                    <li>
+                        <strong>戦後処理と地位向上：</strong>
+                        <span class="text-gray-700">鳩山内閣による<strong class="clickable-term" onclick="jumpToTerm('nisso')" style="color: #1d4ed8;">日ソ共同宣言</strong>、佐藤内閣による<strong class="clickable-term" onclick="jumpToTerm('nikkan')" style="color: #1d4ed8;">日韓基本条約</strong>締結と<strong class="clickable-term" onclick="jumpToTerm('okinawa')" style="color: #1d4ed8;">沖縄返還</strong>により、戦後の外交的な課題が次々と解決し、国際社会での日本の地位が確立しました。</span>
+                    </li>
+                    <li>
+                        <strong>経済優先への移行：</strong>
+                        <span class="text-gray-700">池田内閣以降、「寛容と忍耐」のもとで政治対立を避け、**高度経済成長**に注力する時代へと移りました。</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 試験重要用語まとめ -->
+        <section class="mb-10 p-6 bg-yellow-50 rounded-xl card border border-yellow-300" id="glossary-section">
+            <h2 class="text-2xl font-semibold section-title pl-3 mb-6 text-gray-900 bg-yellow-100 py-1">試験に出る！重要用語まとめ</h2>
+            
+            <dl class="space-y-4 text-base pt-2">
+                
+                <!-- 破壊活動防止法 -->
+                <div id="term-habou" class="p-3 bg-white rounded-lg border-l-4 border-yellow-500 clickable-term" onclick="toggleOriginalText('habou')">
+                    <dt class="font-bold text-lg text-gray-900"><span class="cabinet-label">吉田内閣</span>破壊活動防止法</dt>
+                    <dd class="mt-1 ml-1 text-gray-700">血のメーデー事件をきっかけに、1952年に制定された法律（②）。</dd>
+                    <div id="original-habou" class="original-text-display"></div>
+                </div>
+                
+                <!-- MSA協定 -->
+                <div id="term-msa" class="p-3 bg-white rounded-lg border-l-4 border-yellow-500 clickable-term" onclick="toggleOriginalText('msa')">
+                    <dt class="font-bold text-lg text-gray-900"><span class="cabinet-label">吉田内閣</span>MSA協定</dt>
+                    <dd class="mt-1 ml-1 text-gray-700">1954年に締結。アメリカの援助のもとで自衛隊（④）が発足する基礎となった協定（③）。</dd>
+                    <div id="original-msa" class="original-text-display"></div>
+                </div>
+
+                <!-- 第五福竜丸事件 -->
+                <div id="term-daigo" class="p-3 bg-white rounded-lg border-l-4 border-yellow-500 clickable-term" onclick="toggleOriginalText('daigo')">
+                    <dt class="font-bold text-lg text-gray-900"><span class="cabinet-label">革新勢力の運動</span>第五福竜丸事件</dt>
+                    <dd class="mt-1 ml-1 text-gray-700">1954年に発生した被爆事件。翌年の原水爆禁止世界大会開催の契機（⑥）。</dd>
+                    <div id="original-daigo" class="original-text-display"></div>
+                </div>
+
+                <!-- 55年体制 -->
+                <div id="term-gojuugo" class="p-3 bg-white rounded-lg border-l-4 border-yellow-500 clickable-term" onclick="toggleOriginalText('gojuugo')">
+                    <dt class="font-bold text-lg text-gray-900"><span class="cabinet-label">保守合同</span>55年体制</dt>
+                    <dd class="mt-1 ml-1 text-gray-700">1955年の自由民主党（⑪）結成により確立した、保守一党の優位と革新勢力の対立を軸とする政治体制（⑫）。</dd>
+                    <div id="original-gojuugo" class="original-text-display"></div>
+                </div>
+                
+                <!-- 日ソ共同宣言 -->
+                <div id="term-nisso" class="p-3 bg-white rounded-lg border-l-4 border-yellow-500 clickable-term" onclick="toggleOriginalText('nisso')">
+                    <dt class="font-bold text-lg text-gray-900"><span class="cabinet-label">鳩山内閣</span>日ソ共同宣言</dt>
+                    <dd class="mt-1 ml-1 text-gray-700">1956年に調印。ソ連との国交正常化を実現し、日本の国連加盟（⑮）に繋がった（⑭）。</dd>
+                    <div id="original-nisso" class="original-text-display"></div>
+                </div>
+                
+                <!-- 新安保条約 -->
+                <div id="term-shinampo" class="p-3 bg-white rounded-lg border-l-4 border-yellow-500 clickable-term" onclick="toggleOriginalText('shinampo')">
+                    <dt class="font-bold text-lg text-gray-900"><span class="cabinet-label">岸内閣</span>日米相互協力及び安全保障条約（新安保条約）</dt>
+                    <dd class="mt-1 ml-1 text-gray-700">1960年に調印。アメリカ軍の日本防衛義務などが明記された条約（⑲）。</dd>
+                    <div id="original-shinampo" class="original-text-display"></div>
+                </div>
+                
+                <!-- 安保闘争 -->
+                <div id="term-ampo" class="p-3 bg-white rounded-lg border-l-4 border-yellow-500 clickable-term" onclick="toggleOriginalText('ampo')">
+                    <dt class="font-bold text-lg text-gray-900"><span class="cabinet-label">反対運動</span>安保闘争</dt>
+                    <dd class="mt-1 ml-1 text-gray-700">1960年の新安保条約改定に反対して、全学連などが組織した激しい抗議運動（⑳）。</dd>
+                    <div id="original-ampo" class="original-text-display"></div>
+                </div>
+                
+                <!-- 日韓基本条約 -->
+                <div id="term-nikkan" class="p-3 bg-white rounded-lg border-l-4 border-yellow-500 clickable-term" onclick="toggleOriginalText('nikkan')">
+                    <dt class="font-bold text-lg text-gray-900"><span class="cabinet-label">佐藤内閣</span>日韓基本条約</dt>
+                    <dd class="mt-1 ml-1 text-gray-700">1965年に締結し、韓国との国交を正常化した条約（㉓）。</dd>
+                    <div id="original-nikkan" class="original-text-display"></div>
+                </div>
+                
+                <!-- 非核三原則 -->
+                <div id="term-hikaku" class="p-3 bg-white rounded-lg border-l-4 border-yellow-500 clickable-term" onclick="toggleOriginalText('hikaku')">
+                    <dt class="font-bold text-lg text-gray-900"><span class="cabinet-label">佐藤内閣</span>非核三原則</dt>
+                    <dd class="mt-1 ml-1 text-gray-700">「持たず、つくらず、持ち込ませず」。佐藤栄作内閣が掲げた、日本の核政策の原則（㉔）。</dd>
+                    <div id="original-hikaku" class="original-text-display"></div>
+                </div>
+                
+                <!-- 沖縄返還協定 -->
+                <div id="term-okinawa" class="p-3 bg-white rounded-lg border-l-4 border-yellow-500 clickable-term" onclick="toggleOriginalText('okinawa')">
+                    <dt class="font-bold text-lg text-gray-900"><span class="cabinet-label">佐藤内閣</span>沖縄返還協定</dt>
+                    <dd class="mt-1 ml-1 text-gray-700">1972年の沖縄返還を実現した協定（㉗）。</dd>
+                    <div id="original-okinawa" class="original-text-display"></div>
+                </div>
+            </dl>
+        </section>
+
+    </main>
+    
+    <footer class="bg-gray-900 text-white p-4 mt-10">
+        <div class="max-w-4xl mx-auto text-center text-sm text-gray-400">
+            &copy; 2024 戦後政治史概要
+        </div>
+    </footer>
+
+    <script>
+        // 元の文章から、各重要用語に対応する文を抽出したデータ
+        const originalTexts = {
+            'habou': '独立後、①<strong class="highlight">吉田茂内閣</strong>は血のメーデー（皇居前広場）事件をきっかけとして1952年、<strong class="highlight">②破壊活動防止法</strong>を制定した。',
+            'msa': 'また、1954年には<strong class="highlight">③MSA協定</strong>を締結し、アメリカの援助のもとで<strong class="highlight">④自衛隊</strong>を発足させた。',
+            'daigo': 'この動きに反発する革新勢力は、石川県の⑤内灘事件や東京の砂川事件など米軍基地反対闘争を組織し、1954年の<strong class="highlight">⑥第五福竜丸事件</strong>で被爆事件を契機に翌年、原水爆禁止世界大会を広島で開催するなどした。',
+            'gojuugo': 'このため、保守対革新の対立のもとで保守一党の優位体制が確立されることになり、これを<strong class="highlight">⑫55年体制</strong>という。',
+            'nisso': '⑬<strong class="highlight">鳩山一郎内閣</strong>は、冷戦の緊張が緩和する国際情勢の中で、1956年、<strong class="highlight">⑭日ソ共同宣言</strong>を調印して国交正常化を実現し、ソ連の支持を得て同年、日本が⑮<strong class="highlight">国際連合</strong>に加盟が実現した。',
+            'shinampo': 'そして1960年、<strong class="highlight">⑲日米相互協力及び安全保障条約（新安保条約）</strong>が調印され、アメリカ軍の日本防衛義務が明記されるとともに、期限は10年と定められた。',
+            'ampo': 'しかし、国内では全学連などが反対して<strong class="highlight">⑳安保闘争</strong>と呼ばれる激しい抗議運動が起こった。',
+            'nikkan': '㉒<strong class="highlight">佐藤栄作内閣</strong>はアメリカの介入でベトナム戦争が激化する中、1965年、<strong class="highlight">㉓日韓基本条約</strong>を締結し、韓国との国交を正常化した。',
+            'hikaku': 'また、「持たず、つくらず、持ち込ませず」の<strong class="highlight">㉔非核三原則</strong>を掲げた。',
+            'okinawa': '翌年にはアメリカの㉖<strong class="highlight">ニクソン大統領</strong>との会談で、核抜き・本土並みの沖縄返還に合意し、そして1972年、沖縄は<strong class="highlight">㉗沖縄返還協定</strong>によって返還された。',
+        };
+
+        let activeKey = null; // 現在開いている用語のキーを保持
+
+        function toggleOriginalText(key) {
+            const displayElement = document.getElementById(`original-${key}`);
+            const termElement = document.getElementById(`term-${key}`);
+            
+            // 現在表示されているか確認
+            const isActive = displayElement.classList.contains('active');
+
+            // 他の表示エリアをすべて非表示にする
+            document.querySelectorAll('.original-text-display.active').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.querySelectorAll('.p-3.bg-yellow-100').forEach(el => {
+                el.classList.remove('bg-yellow-100'); // ハイライト解除
+                el.classList.add('bg-white');
+            });
+
+            // 現在開いているものを閉じる
+            if (isActive) {
+                activeKey = null;
+                return;
+            }
+
+            // コンテンツをセットし、表示する
+            if (originalTexts[key]) {
+                displayElement.innerHTML = `<strong>【元の文章】</strong> ${originalTexts[key]}`;
+                displayElement.classList.add('active');
+                termElement.classList.remove('bg-white');
+                termElement.classList.add('bg-yellow-100'); // 新しくハイライト
+                activeKey = key;
+            }
+        }
+        
+        /**
+         * 本文中の用語をクリックした際に、用語集の該当箇所にスクロールし、詳細を開く
+         * @param {string} key - 用語に対応するキー (例: 'habou')
+         */
+        function jumpToTerm(key) {
+            const targetElement = document.getElementById(`term-${key}`);
+            if (targetElement) {
+                // 他の展開を閉じ、該当の用語を展開する
+                // activeKeyの確認はtoggleOriginalTextの中で行われるため、ここでは単にトグルする
+                if (activeKey !== key) {
+                    toggleOriginalText(key);
+                } else {
+                    // 既に開いている場合は閉じ、再度開いてスクロールさせる
+                    toggleOriginalText(key);
+                    toggleOriginalText(key);
+                }
+                
+                // スクロール
+                targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+    </script>
+</body>
+</html>
